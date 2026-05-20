@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xaman – The Best XRP Wallet for Security & Control. Trusted by Millions</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#050810;--bg2:#080d1b;--bg3:#0b1020;--bg4:#0e1428;
+  --card:#0d1322;--card2:#111929;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --accent:#3b82f6;--accent2:#60a5fa;--teal:#14b8a6;--teal2:#2dd4bf;
+  --purple:#8b5cf6;--orange:#f97316;
+  --text:#eef2ff;--text2:#8b97b8;--text3:#4e5a75;
+  --r:16px;--r2:24px;--r3:32px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+h1,h2,h3,h4,h5,h6{font-family:'Syne',sans-serif;letter-spacing:-0.02em}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+
+/* ====== SCROLLBAR ====== */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:rgba(59,130,246,0.3);border-radius:3px}
+
+/* ====== NAV ====== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:68px;
+  background:rgba(5,8,16,0.75);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+  transition:background 0.3s;
+}
+.nav-logo{
+  font-family:'Syne',sans-serif;font-size:1.45rem;font-weight:800;
+  background:linear-gradient(135deg,#60a5fa,#14b8a6);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  letter-spacing:-0.03em;
+}
+.nav-center{display:flex;align-items:center;gap:4px}
+.nav-center a{
+  color:var(--text2);font-size:0.875rem;padding:7px 14px;border-radius:8px;
+  transition:all 0.2s;
+}
+.nav-center a:hover{color:var(--text);background:rgba(255,255,255,0.05)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-link-ghost{color:var(--text2);font-size:0.875rem;padding:7px 14px;border-radius:8px;transition:all 0.2s}
+.nav-link-ghost:hover{color:var(--text);background:rgba(255,255,255,0.05)}
+.nav-cta{
+  background:linear-gradient(135deg,#3b82f6,#14b8a6);
+  color:#fff;padding:9px 22px;border-radius:50px;
+  font-size:0.875rem;font-weight:600;font-family:'Syne',sans-serif;
+  transition:opacity 0.2s,transform 0.2s;
+  box-shadow:0 0 20px rgba(59,130,246,0.3);
+}
+.nav-cta:hover{opacity:0.88;transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:22px;height:2px;background:var(--text2);border-radius:2px;transition:all 0.3s}
+
+/* ====== HERO ====== */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:130px 5% 60px;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 90% 70% at 50% -10%,rgba(59,130,246,0.14) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 50% at 85% 60%,rgba(20,184,166,0.09) 0%,transparent 55%),
+    radial-gradient(ellipse 40% 40% at 15% 70%,rgba(99,102,241,0.07) 0%,transparent 50%);
+}
+.hero-grid{
+  position:absolute;inset:0;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,0.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.022) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 20%,transparent 80%);
+}
+.hero-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.25);
+  padding:6px 18px;border-radius:50px;margin-bottom:30px;
+  font-size:0.78rem;color:var(--accent2);font-weight:500;letter-spacing:0.02em;animation:fadeUp 0.5s ease both;
+}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--accent2);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero h1{
+  font-size:clamp(2.6rem,5.5vw,5rem);font-weight:800;line-height:1.06;
+  max-width:920px;margin-bottom:22px;
+  animation:fadeUp 0.5s 0.08s ease both;
+}
+.hero h1 .grad{background:linear-gradient(135deg,#60a5fa 0%,#14b8a6 60%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{
+  font-size:1.1rem;color:var(--text2);max-width:480px;font-weight:300;margin-bottom:36px;
+  animation:fadeUp 0.5s 0.16s ease both;
+}
+.store-btns{
+  display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:70px;
+  animation:fadeUp 0.5s 0.24s ease both;
+}
+.store-btn{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,0.055);border:1px solid var(--border2);
+  padding:11px 22px;border-radius:14px;color:var(--text);
+  transition:all 0.2s;
+}
+.store-btn:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.22);transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,0,0,0.4)}
+.store-btn-icon{font-size:1.6rem;line-height:1}
+.store-btn-text small{display:block;font-size:0.68rem;color:var(--text2);line-height:1}
+.store-btn-text strong{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700}
+
+/* ====== PHONE MOCKUPS ====== */
+.phones-wrap{
+  position:relative;z-index:1;width:100%;max-width:700px;height:380px;
+  animation:fadeUp 0.7s 0.32s ease both;
+}
+.phone{
+  position:absolute;
+  width:190px;
+  background:linear-gradient(160deg,#141e36,#0a1020);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:34px;padding:10px;
+  box-shadow:0 50px 120px rgba(0,0,0,0.7);
+}
+.phone.center{
+  left:50%;transform:translateX(-50%);bottom:0;z-index:3;width:210px;
+  box-shadow:0 40px 120px rgba(59,130,246,0.25),0 0 0 1px rgba(255,255,255,0.07);
+}
+.phone.left{left:10%;bottom:30px;transform:rotate(-10deg);z-index:2;opacity:0.7;filter:blur(0.5px)}
+.phone.right{right:10%;bottom:30px;transform:rotate(10deg);z-index:2;opacity:0.7;filter:blur(0.5px)}
+.phone-notch{
+  width:60px;height:6px;background:rgba(0,0,0,0.6);border-radius:10px;
+  margin:0 auto 10px;
+}
+.pscreen{
+  background:linear-gradient(170deg,#080f20,#040a18);
+  border-radius:24px;overflow:hidden;padding:14px 12px;
+  display:flex;flex-direction:column;gap:9px;
+  min-height:320px;
+}
+.pbar{display:flex;justify-content:space-between;align-items:center}
+.pavatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#14b8a6);flex-shrink:0}
+.ptag{font-size:0.6rem;color:var(--text3);background:rgba(255,255,255,0.05);padding:3px 8px;border-radius:20px}
+.pbalance{text-align:center;padding:8px 0 4px}
+.pbalance .plbl{font-size:0.55rem;color:var(--text3);margin-bottom:3px}
+.pbalance .pamt{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;background:linear-gradient(135deg,#60a5fa,#14b8a6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.pbalance .psub{font-size:0.58rem;color:#4ade80;margin-top:2px}
+.pactions{display:flex;gap:6px}
+.paction{flex:1;background:rgba(255,255,255,0.05);border-radius:10px;padding:7px 4px;text-align:center;font-size:0.52rem;color:var(--text2)}
+.paction .pai{font-size:0.9rem;display:block;margin-bottom:2px}
+.passet{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 10px;background:rgba(255,255,255,0.04);border-radius:10px;
+  border:1px solid rgba(255,255,255,0.04);
+}
+.passet-dot{width:26px;height:26px;border-radius:50%;flex-shrink:0}
+.passet-info{flex:1;min-width:0}
+.passet-name{font-size:0.62rem;font-weight:600}
+.passet-sub{font-size:0.52rem;color:var(--text3)}
+.passet-chg{font-size:0.58rem;font-weight:600;flex-shrink:0}
+.up{color:#4ade80}.dn{color:#f87171}
+.psend-label{font-size:0.55rem;color:var(--text3);text-align:center;padding-top:4px}
+.psend-amt{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:#60a5fa;text-align:center}
+.psend-usd{font-size:0.55rem;color:var(--text3);text-align:center;margin-bottom:8px}.psend-to{background:rgba(255,255,255,0.04);border-radius:8px;padding:8px 10px;font-size:0.55rem;color:var(--text2);font-family:monospace;margin-bottom:6px}
+.psend-to small{display:block;font-size:0.48rem;color:var(--text3);margin-bottom:3px;font-family:'DM Sans',sans-serif}
+.psend-btn{background:linear-gradient(135deg,#3b82f6,#14b8a6);border-radius:9px;padding:9px;text-align:center;font-size:0.6rem;font-weight:700;color:#fff;margin-top:4px}
+
+/* ====== SECTION BASE ====== */
+section{padding:100px 5%}
+.container{max-width:1200px;margin:0 auto}
+.section-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--accent2);margin-bottom:16px;
+}
+.section-tag::before{content:'';width:18px;height:1.5px;background:var(--accent2);border-radius:2px}
+.section-tag.center{display:flex;justify-content:center}
+.section-tag.center::before{display:none}
+h2.section-title{font-size:clamp(2rem,3.8vw,3.2rem);font-weight:800;line-height:1.1;margin-bottom:14px}
+.section-desc{font-size:1rem;color:var(--text2);font-weight:300;line-height:1.7;max-width:580px}
+.text-center{text-align:center}
+.text-center .section-desc{margin:0 auto}
+
+/* ====== TRUST STRIP ====== */
+.trust-strip{
+  padding:22px 5%;
+  background:var(--bg2);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
+}
+.tbadge{
+  display:flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,0.04);border:1px solid var(--border);
+  padding:7px 16px;border-radius:50px;font-size:0.78rem;color:var(--text2);
+  transition:all 0.2s;
+}
+.tbadge:hover{border-color:var(--border2);color:var(--text)}
+.tbadge-icon{font-size:0.88rem}
+
+/* ====== FEATURES ====== */
+.features{background:var(--bg2)}
+.features-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;
+  margin-top:56px;
+}
+.fcard{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
+  padding:36px 28px;transition:all 0.3s;position:relative;overflow:hidden;
+}
+.fcard::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(59,130,246,0.06),transparent 60%);
+  opacity:0;transition:opacity 0.3s;
+}
+.fcard:hover::after{opacity:1}
+.fcard:hover{border-color:rgba(59,130,246,0.2);transform:translateY(-5px);box-shadow:0 24px 60px rgba(0,0,0,0.4)}
+.fcard-icon{
+  width:54px;height:54px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;margin-bottom:22px;position:relative;z-index:1;
+}
+.fi-b{background:rgba(59,130,246,0.12);color:#60a5fa}
+.fi-t{background:rgba(20,184,166,0.12);color:#2dd4bf}
+.fi-p{background:rgba(139,92,246,0.12);color:#a78bfa}
+.fi-o{background:rgba(249,115,22,0.12);color:#fb923c}
+.fcard h3{font-size:1.1rem;font-weight:700;margin-bottom:10px;position:relative;z-index:1}
+.fcard p{font-size:0.875rem;color:var(--text2);line-height:1.65;position:relative;z-index:1}
+
+/* ====== CARDS SECTION ====== */
+.cards-section{background:var(--bg3);position:relative;overflow:hidden}
+.cards-inner{
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+}
+.cards-visual{
+  position:relative;height:320px;
+  display:flex;align-items:center;justify-content:center;
+}
+.nfc-card{
+  width:290px;height:182px;border-radius:20px;
+  padding:24px 28px;position:absolute;
+  display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:0 30px 80px rgba(0,0,0,0.5);
+  transition:transform 0.3s;
+}
+.nfc-card:hover{transform:translateY(-6px) rotate(var(--rot))!important}
+.nfc1{
+  background:linear-gradient(135deg,#0e1f3d,#071428);
+  border:1px solid rgba(59,130,246,0.2);
+  --rot:-6deg;transform:rotate(-6deg) translateX(-32px);
+  box-shadow:0 30px 80px rgba(59,130,246,0.18);
+}
+.nfc2{
+  background:linear-gradient(135deg,#0d2030,#061522);
+  border:1px solid rgba(20,184,166,0.2);
+  --rot:4deg;transform:rotate(4deg) translateX(32px);z-index:2;
+  box-shadow:0 30px 80px rgba(20,184,166,0.15);
+}.card-logo-txt{font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;background:linear-gradient(135deg,#60a5fa,#14b8a6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.card-chip-v{width:38px;height:30px;border-radius:6px;background:linear-gradient(135deg,#fbbf24,#d97706);border:1px solid rgba(255,255,255,0.2)}
+.card-num{font-size:0.68rem;color:rgba(255,255,255,0.45);letter-spacing:0.2em;font-family:monospace}
+.nfc-symbol{
+  width:30px;height:30px;border-radius:50%;
+  border:2px solid rgba(20,184,166,0.45);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.85rem;color:#2dd4bf;
+}
+.card-row-v{display:flex;justify-content:space-between;align-items:center}
+.cards-text .section-desc{margin-bottom:32px}
+.cards-badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
+.cbadge{
+  display:flex;align-items:center;gap:7px;font-size:0.8rem;color:var(--text2);
+  background:rgba(255,255,255,0.04);border:1px solid var(--border);
+  padding:7px 14px;border-radius:50px;
+}
+.cbadge .ci{color:var(--teal2)}
+
+/* ====== ECOSYSTEM ====== */
+.ecosystem{background:var(--bg);position:relative;overflow:hidden}
+.eco-header{text-align:center;margin-bottom:56px}
+.eco-orb1{position:absolute;width:600px;height:600px;border-radius:50%;background:rgba(59,130,246,0.05);filter:blur(100px);top:-200px;left:-200px;pointer-events:none}
+.eco-orb2{position:absolute;width:500px;height:500px;border-radius:50%;background:rgba(20,184,166,0.04);filter:blur(100px);bottom:-100px;right:-100px;pointer-events:none}
+.eco-grid{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:14px;
+  margin-bottom:48px;
+}
+.eco-logo{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:20px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  transition:all 0.2s;min-height:90px;
+}
+.eco-logo:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,0.4)}
+.eco-logo-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.eco-logo-name{font-size:0.65rem;color:var(--text2);font-weight:500;text-align:center}
+.eco-audit{
+  background:var(--card);border:1px solid rgba(59,130,246,0.2);border-radius:var(--r2);
+  padding:36px 40px;display:flex;align-items:center;gap:28px;flex-wrap:wrap;
+  max-width:700px;margin:0 auto;
+}
+.audit-shield{
+  width:72px;height:72px;border-radius:20px;
+  background:linear-gradient(135deg,rgba(59,130,246,0.15),rgba(20,184,166,0.1));
+  border:1px solid rgba(59,130,246,0.2);
+  display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;
+}
+.audit-text h4{font-size:1.1rem;font-weight:700;margin-bottom:6px}
+.audit-text p{font-size:0.875rem;color:var(--text2);line-height:1.6}
+.audit-text a{color:var(--accent2);font-size:0.8rem;margin-top:8px;display:inline-block;border-bottom:1px solid rgba(96,165,250,0.3);padding-bottom:1px}
+
+/* ====== DEVELOPER SECTION ====== */
+.dev-section{background:var(--bg2)}
+.dev-header{text-align:center;margin-bottom:70px}
+.dev-header p.section-desc{margin:0 auto}
+.dev-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+.dev-col{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
+  padding:36px 28px;display:flex;flex-direction:column;
+}
+.dev-col-tag{
+  font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--teal2);margin-bottom:16px;
+}
+.dev-col h3{font-size:1.15rem;font-weight:700;margin-bottom:10px}
+.dev-col>p{font-size:0.875rem;color:var(--text2);margin-bottom:24px;flex:1;line-height:1.7}
+.dev-list{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:28px}
+.dev-list li{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:0.85rem;color:var(--text2);line-height:1.55;
+}
+.dev-list li::before{content:'→';color:var(--accent2);flex-shrink:0;font-size:0.8rem;margin-top:2px}
+.dev-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+
+/* ====== INTEGRATION ====== */.integration{background:var(--bg3)}
+.int-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.int-visual{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
+  padding:32px;min-height:340px;display:flex;flex-direction:column;gap:16px;
+}
+.int-step{
+  display:flex;align-items:center;gap:16px;
+  padding:16px;background:rgba(255,255,255,0.03);border-radius:14px;
+  border:1px solid var(--border);transition:all 0.2s;
+}
+.int-step:hover{border-color:rgba(59,130,246,0.25);background:rgba(59,130,246,0.04)}
+.int-step-num{
+  width:36px;height:36px;border-radius:10px;flex-shrink:0;
+  background:linear-gradient(135deg,rgba(59,130,246,0.2),rgba(20,184,166,0.1));
+  border:1px solid rgba(59,130,246,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:0.8rem;font-weight:700;color:var(--accent2);
+}
+.int-step-text h4{font-size:0.9rem;font-weight:600;margin-bottom:2px}
+.int-step-text p{font-size:0.8rem;color:var(--text2)}
+.qr-mockup{
+  background:rgba(255,255,255,0.97);border-radius:16px;
+  padding:14px;width:80px;height:80px;flex-shrink:0;margin-left:auto;
+  display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
+}
+.qr-cell{border-radius:2px}
+.qr-b{background:#111}
+.qr-w{background:transparent}
+
+/* ====== TESTIMONIALS ====== */
+.testimonials{background:var(--bg)}
+.test-header{margin-bottom:48px}
+.test-ticker-wrap{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent);mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent);margin-bottom:16px}
+.test-ticker{display:flex;gap:16px;width:max-content;animation:ticker 40s linear infinite}
+.test-ticker:hover{animation-play-state:paused}
+.test-ticker2{animation-direction:reverse;animation-duration:45s}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.tcard{
+  width:320px;flex-shrink:0;
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
+  padding:24px 26px;
+}
+.tcard-stars{color:#fbbf24;font-size:0.8rem;margin-bottom:12px;letter-spacing:2px}
+.tcard-text{font-size:0.85rem;color:var(--text2);line-height:1.68;margin-bottom:16px}
+.tcard-author{display:flex;align-items:center;gap:10px}
+.tcard-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#14b8a6);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;color:#fff}
+.tcard-name{font-size:0.85rem;font-weight:600}
+.tcard-platform{font-size:0.7rem;color:var(--text3)}/* ====== SECURITY ====== */
+.security-section{background:var(--bg2)}
+.sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.sec-features{display:flex;flex-direction:column;gap:20px;margin-top:36px}
+.sec-feat{
+  display:flex;align-items:flex-start;gap:16px;
+  padding:20px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  transition:all 0.2s;
+}
+.sec-feat:hover{border-color:rgba(59,130,246,0.2);transform:translateX(4px)}
+.sec-feat-icon{
+  width:42px;height:42px;border-radius:12px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+  background:rgba(59,130,246,0.1);
+}
+.sec-feat-text h4{font-size:0.95rem;font-weight:600;margin-bottom:4px}
+.sec-feat-text p{font-size:0.83rem;color:var(--text2);line-height:1.6}
+.sec-visual{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
+  padding:36px;display:flex;flex-direction:column;gap:18px;
+}
+.sec-stat-row{display:flex;gap:16px}
+.sec-stat{
+  flex:1;background:rgba(255,255,255,0.03);border:1px solid var(--border);
+  border-radius:var(--r);padding:20px;text-align:center;
+}
+.sec-stat-num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;background:linear-gradient(135deg,#60a5fa,#14b8a6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.sec-stat-lbl{font-size:0.72rem;color:var(--text2);margin-top:5px}
+.sec-audit-badge{
+  background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.2);
+  border-radius:var(--r);padding:20px 24px;
+  display:flex;align-items:center;gap:14px;
+}
+.sec-audit-badge .icon{font-size:1.6rem}
+.sec-audit-badge h4{font-size:0.95rem;font-weight:600;margin-bottom:3px}
+.sec-audit-badge p{font-size:0.8rem;color:var(--text2)}
+
+/* ====== PRO / XAMAN PRO ====== */
+.pro-section{
+  background:var(--bg3);
+  position:relative;overflow:hidden;
+}
+.pro-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(59,130,246,0.07),transparent 70%);
+}
+.pro-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.pro-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:linear-gradient(135deg,rgba(251,191,36,0.12),rgba(249,115,22,0.08));
+  border:1px solid rgba(251,191,36,0.25);
+  padding:5px 16px;border-radius:50px;margin-bottom:16px;
+  font-size:0.75rem;color:#fbbf24;font-weight:600;letter-spacing:0.05em;
+}
+.pro-features{display:flex;flex-direction:column;gap:12px;margin:28px 0}
+.pro-feat{
+  display:flex;align-items:center;gap:12px;
+  font-size:0.875rem;color:var(--text2);
+}
+.pro-feat::before{
+  content:'✓';
+  width:22px;height:22px;border-radius:6px;flex-shrink:0;
+  background:rgba(20,184,166,0.15);color:var(--teal2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.75rem;font-weight:700;
+}
+.pro-visual{
+  background:linear-gradient(135deg,#0e1a30,#080f1e);
+  border:1px solid rgba(59,130,246,0.15);border-radius:var(--r2);
+  padding:36px;text-align:center;
+}
+.pro-crown{font-size:3rem;margin-bottom:16px}
+.pro-visual h3{font-size:1.4rem;font-weight:800;margin-bottom:10px;background:linear-gradient(135deg,#fbbf24,#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.pro-visual p{font-size:0.875rem;color:var(--text2);margin-bottom:24px}
+.pro-price{font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:800;margin-bottom:4px}
+.pro-price-sub{font-size:0.8rem;color:var(--text3);margin-bottom:24px}
+.sunset-note{
+  background:rgba(249,115,22,0.08);border:1px solid rgba(249,115,22,0.2);
+  border-radius:10px;padding:12px 16px;font-size:0.78rem;color:#fb923c;
+  margin-top:16px;line-height:1.5;
+}
+
+/* ====== BLOG ====== */
+.blog-section{background:var(--bg)}
+.blog-header{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-bottom:48px}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.blog-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;transition:all 0.3s;display:flex;flex-direction:column;
+}
+.blog-card:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,0.4)}
+.blog-thumb{
+  height:160px;background:linear-gradient(135deg,var(--c1),var(--c2));
+  display:flex;align-items:center;justify-content:center;font-size:2.5rem;
+  position:relative;overflow:hidden;
+}
+.blog-thumb::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent 50%,rgba(0,0,0,0.4));
+}
+.blog-body{padding:24px;flex:1;display:flex;flex-direction:column}
+.blog-tag{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent2);font-weight:600;margin-bottom:10px}
+.blog-card h3{font-size:1rem;font-weight:700;margin-bottom:10px;line-height:1.4}
+.blog-card p{font-size:0.83rem;color:var(--text2);line-height:1.65;flex:1;margin-bottom:16px}
+.blog-meta{font-size:0.75rem;color:var(--text3);margin-top:auto}
+
+/* ====== FAQ ====== */
+.faq-section{background:var(--bg2)}
+.faq-header{text-align:center;margin-bottom:56px}
+.faq-wrap{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.faq-item{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  overflow:hidden;transition:border-color 0.25s;
+}
+.faq-item.open{border-color:rgba(59,130,246,0.3)}
+.faq-q{
+  width:100%;background:none;border:none;color:var(--text);
+  padding:20px 22px;text-align:left;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  font-size:0.95rem;font-weight:600;font-family:'Syne',sans-serif;
+  transition:color 0.2s;
+}
+.faq-q:hover{color:var(--accent2)}
+.faq-icon{
+  width:26px;height:26px;border-radius:50%;flex-shrink:0;
+  background:rgba(255,255,255,0.05);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.75rem;transition:all 0.3s;
+}
+.faq-item.open .faq-icon{transform:rotate(180deg);background:rgba(59,130,246,0.18);color:var(--accent2)}
+.faq-a{
+  max-height:0;overflow:hidden;
+  padding:0 22px;
+  transition:max-height 0.35s ease,padding 0.2s;
+  font-size:0.875rem;color:var(--text2);line-height:1.72;
+}
+.faq-item.open .faq-a{max-height:240px;padding-bottom:20px}
+
+/* ====== SUPPORT CTA ====== */
+.support-cta{
+  background:var(--bg3);text-align:center;
+  padding:80px 5%;position:relative;overflow:hidden;
+}
+.support-cta::before{
+  content:'🔥';font-size:4rem;display:block;margin-bottom:16px;
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.support-cta h2{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;margin-bottom:12px}
+.support-cta p{color:var(--text2);font-size:1.05rem;margin-bottom:28px;max-width:500px;margin-left:auto;margin-right:auto}
+
+/* ====== BOTTOM CTA ====== */
+.bottom-cta{
+  background:var(--bg2);text-align:center;
+  padding:100px 5%;position:relative;overflow:hidden;
+}
+.bottom-cta-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(59,130,246,0.09),transparent 70%);
+}
+.bottom-cta h2{font-size:clamp(2rem,4vw,3.4rem);font-weight:800;margin-bottom:14px;position:relative;z-index:1}
+.bottom-cta p{color:var(--text2);font-size:1.05rem;margin-bottom:36px;position:relative;z-index:1}
+
+/* ====== FOOTER ====== */
+footer{
+  background:var(--bg);border-top:1px solid var(--border);
+  padding:72px 5% 40px;
+}
+.footer-grid{
+  display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr 1fr;
+  gap:40px;margin-bottom:60px;
+}
+.footer-brand .nav-logo{display:inline-block;font-size:1.3rem;margin-bottom:14px}
+.footer-brand-desc{font-size:0.85rem;color:var(--text2);line-height:1.75;max-width:230px;margin-bottom:20px}
+.footer-newsletter{display:flex;gap:8px;max-width:260px}
+.footer-newsletter input{
+  flex:1;background:rgba(255,255,255,0.05);border:1px solid var(--border2);
+  border-radius:10px;padding:9px 14px;font-size:0.8rem;color:var(--text);
+  outline:none;transition:border-color 0.2s;font-family:'DM Sans',sans-serif;
+}
+.footer-newsletter input::placeholder{color:var(--text3)}.footer-newsletter input:focus{border-color:rgba(59,130,246,0.4)}
+.footer-newsletter button{
+  background:linear-gradient(135deg,#3b82f6,#14b8a6);border:none;cursor:pointer;
+  padding:9px 14px;border-radius:10px;color:#fff;font-size:0.8rem;font-weight:600;
+  white-space:nowrap;transition:opacity 0.2s;font-family:'Syne',sans-serif;
+}
+.footer-newsletter button:hover{opacity:0.85}
+.footer-col h5{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--text3);margin-bottom:18px;font-weight:600}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.footer-col a{font-size:0.875rem;color:var(--text2);transition:color 0.2s}
+.footer-col a:hover{color:var(--text)}
+.footer-bottom{
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid var(--border);padding-top:28px;flex-wrap:wrap;gap:14px;
+}
+.footer-copy{font-size:0.8rem;color:var(--text3)}
+.footer-socials{display:flex;gap:10px}
+.fsoc{
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,0.05);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.85rem;color:var(--text2);transition:all 0.2s;
+}
+.fsoc:hover{background:rgba(59,130,246,0.12);border-color:rgba(59,130,246,0.3);color:var(--accent2)}
+.footer-legal{display:flex;gap:20px}
+.footer-legal a{font-size:0.78rem;color:var(--text3);transition:color 0.2s}
+.footer-legal a:hover{color:var(--text2)}
+
+/* ====== BUTTONS ====== */
+.btn-primary{
+  display:inline-flex;align-items:center;gap:7px;
+  background:linear-gradient(135deg,#3b82f6,#14b8a6);
+  color:#fff;padding:11px 24px;border-radius:50px;
+  font-size:0.875rem;font-weight:600;font-family:'Syne',sans-serif;
+  transition:all 0.2s;box-shadow:0 4px 20px rgba(59,130,246,0.3);
+}
+.btn-primary:hover{opacity:0.9;transform:translateY(-2px);box-shadow:0 8px 30px rgba(59,130,246,0.4)}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:7px;
+  border:1px solid var(--border2);
+  color:var(--text2);padding:11px 24px;border-radius:50px;
+  font-size:0.875rem;font-family:'Syne',sans-serif;transition:all 0.2s;
+}
+.btn-outline:hover{border-color:var(--accent2);color:var(--accent2);background:rgba(59,130,246,0.05)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:7px;
+  color:var(--accent2);font-size:0.875rem;font-weight:500;
+  transition:gap 0.2s;
+}
+.btn-ghost:hover{gap:12px}
+
+/* ====== ANIMATIONS ====== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.55s ease,transform 0.55s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ====== RESPONSIVE ====== */
+@media(max-width:1100px){
+  .dev-cols{grid-template-columns:1fr 1fr}
+  .dev-col:last-child{grid-column:1/-1}
+  .eco-grid{grid-template-columns:repeat(4,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr 1fr}
+  .footer-brand{grid-column:1/-1}
+  .footer-newsletter{max-width:100%}
+}
+@media(max-width:900px){
+  nav .nav-center{display:none}
+  .hamburger{display:flex}
+  .cards-inner,.int-grid,.pro-inner,.sec-grid{grid-template-columns:1fr}
+  .cards-visual,.sec-visual{order:-1}
+  .blog-grid{grid-template-columns:1fr}
+  .eco-grid{grid-template-columns:repeat(3,1fr)}
+  .dev-cols{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  section{padding:70px 5%}
+  .features-grid{grid-template-columns:1fr}
+  .eco-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-brand{grid-column:1/-1}
+  .phone.left,.phone.right{display:none}
+  .phones-wrap{height:320px}
+  .phone.center{width:180px}
+}</style>
+</head>
+<body>
+
+<!-- ====== NAV ====== -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Xaman</a>
+  <div class="nav-center">
+    <a href="#features">Features</a>
+    <a href="#security">Security</a>
+    <a href="#developers">Developers</a>
+    <a href="#cards">Cards</a>
+    <a href="#ecosystem">Ecosystem</a>
+    <a href="#blog">Blog</a>
+    <a href="#faq">Help</a>
+  </div>
+  <div class="nav-right">
+    <a href="#" class="nav-link-ghost">Pro</a>
+    <a href="#download" class="nav-cta">Get Xaman</a>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ====== HERO ====== -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="hero-badge-dot"></span>Trusted by 1,000,000+ XRP Holders Worldwide</div>
+    <h1>The Leading <span class="grad">Self-Custody</span> Wallet.<br>Secure Your XRP with Confidence.</h1>
+    <p class="hero-sub">Uncompromising security. Complete control. Fueling the future of XRPL with secure, scalable innovation.</p>
+    <div class="store-btns">
+      <a href="https://play.google.com/store/apps/details?id=com.xrpllabs.xumm" class="store-btn" target="_blank">
+        <span class="store-btn-icon">🤖</span>
+        <span class="store-btn-text"><small>Get it on</small><strong>Google Play</strong></span>
+      </a>
+      <a href="https://apps.apple.com/us/app/xaman-wallet-formerly-xumm/id1492302343" class="store-btn" target="_blank">
+        <span class="store-btn-icon">🍎</span>
+        <span class="store-btn-text"><small>Download on the</small><strong>App Store</strong></span>
+      </a>
+    </div>
+    <div class="phones-wrap">
+      <!-- Left phone: Send flow -->
+      <div class="phone left">
+        <div class="phone-notch"></div>
+        <div class="pscreen">
+          <div class="pbar"><div class="pavatar"></div><span class="ptag">Send</span></div>
+          <div class="psend-label">Amount to Send</div>
+          <div class="psend-amt">500 XRP</div>
+          <div class="psend-usd">≈ $285.00 USD</div>
+          <div class="psend-to"><small>Destination</small>rN7n3473kGn5p...</div>
+          <div class="psend-btn">Confirm & Send →</div>
+        </div>
+      </div>
+      <!-- Center phone: Main wallet -->
+      <div class="phone center">
+        <div class="phone-notch"></div>
+        <div class="pscreen">
+          <div class="pbar"><div class="pavatar"></div><span class="ptag">Xaman</span><span style="font-size:0.9rem">🔔</span></div>
+          <div class="pbalance">
+            <div class="plbl">Portfolio Value</div>
+            <div class="pamt">$842.50</div>
+            <div class="psub">↑ +$18.20 today (+2.2%)</div>
+          </div>
+          <div class="pactions">
+            <div class="paction"><span class="pai">↑</span>Send</div>
+            <div class="paction"><span class="pai">↓</span>Receive</div>
+            <div class="paction"><span class="pai">⇄</span>Swap</div>
+            <div class="paction"><span class="pai">⊞</span>xApps</div>
+          </div>
+          <div class="passet">
+            <div class="passet-dot" style="background:linear-gradient(135deg,#3b82f6,#60a5fa)"></div>
+            <div class="passet-info"><div class="passet-name">XRP</div><div class="passet-sub">XRP Ledger</div></div>
+            <div class="passet-chg up">+3.2%</div>
+          </div>
+          <div class="passet">
+            <div class="passet-dot" style="background:linear-gradient(135deg,#14b8a6,#2dd4bf)"></div>
+            <div class="passet-info"><div class="passet-name">SOLO</div><div class="passet-sub">Sologenic</div></div>
+            <div class="passet-chg up">+1.8%</div>
+          </div>
+          <div class="passet">
+            <div class="passet-dot" style="background:linear-gradient(135deg,#f59e0b,#fbbf24)"></div>
+            <div class="passet-info"><div class="passet-name">RLUSD</div><div class="passet-sub">Ripple USD</div></div>
+            <div class="passet-chg dn">-0.1%</div>
+          </div></div>
+      </div>
+      <!-- Right phone: Receive/QR -->
+      <div class="phone right">
+        <div class="phone-notch"></div>
+        <div class="pscreen">
+          <div class="pbar"><div class="pavatar"></div><span class="ptag">Receive</span></div>
+          <div style="text-align:center;padding:10px 0 6px">
+            <div style="font-size:0.55rem;color:var(--text3);margin-bottom:6px">Your XRP Address</div>
+            <div style="background:rgba(255,255,255,0.96);border-radius:12px;padding:12px;width:100px;height:100px;margin:0 auto;display:grid;grid-template-columns:repeat(7,1fr);gap:2.5px">
+              ${generateQR()}
+            </div>
+            <div style="font-size:0.52rem;color:var(--text2);margin-top:8px;font-family:monospace">rHb9CJAWyB4rj...</div>
+          </div>
+          <div style="background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);border-radius:9px;padding:9px;text-align:center;font-size:0.58rem;color:var(--accent2)">📋 Copy Address</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== TRUST STRIP ====== -->
+<div class="trust-strip">
+  <div class="tbadge"><span class="tbadge-icon">🔒</span>Independently Audited</div>
+  <div class="tbadge"><span class="tbadge-icon">🛡️</span>Zero Breaches — 5+ Years</div>
+  <div class="tbadge"><span class="tbadge-icon">🔑</span>Self-Custody — Your Keys</div>
+  <div class="tbadge"><span class="tbadge-icon">⚡</span>3–5 Second Settlements</div>
+  <div class="tbadge"><span class="tbadge-icon">👥</span>1M+ Happy Users</div>
+  <div class="tbadge"><span class="tbadge-icon">🌐</span>100s of Ecosystem Partners</div>
+</div>
+
+<!-- ====== FEATURES ====== -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-tag center">Why Xaman</div>
+      <h2 class="section-title">Everything You Need.<br>Nothing You Don't.</h2>
+      <p class="section-desc">Built from the ground up for the XRP Ledger, Xaman gives you unmatched control, security, and a best-in-class experience.</p>
+    </div>
+    <div class="features-grid">
+      <div class="fcard reveal">
+        <div class="fcard-icon fi-b">🔑</div>
+        <h3>Self-Custodial</h3>
+        <p>Your keys, your crypto. Take full control and access your funds securely with passcodes or biometrics — fingerprint or Face ID — giving you direct ownership with no middleman, no compromises.</p>
+      </div>
+      <div class="fcard reveal">
+        <div class="fcard-icon fi-t">👤</div>
+        <h3>Multiple Accounts</h3>
+        <p>Easily create and manage multiple XRP Ledger accounts. Create new accounts or import existing ones, all in one secure, streamlined interface designed for maximum flexibility and security.</p>
+      </div>
+      <div class="fcard reveal">
+        <div class="fcard-icon fi-p">💎</div>
+        <h3>All Tokens</h3>
+        <p>Experience lightning-fast transactions on the XRP Ledger. Settle transactions in 3–5 seconds without missing a beat. Xaman supports all assets available on the XRPL and Xahau.</p>
+      </div>
+      <div class="fcard reveal">
+        <div class="fcard-icon fi-o">🌐</div>
+        <h3>Vibrant Ecosystem</h3>
+        <p>Access the entire XRPL and Xahau ecosystems with unmatched security — effortless, powerful, and trusted by hundreds of products across the ecosystem.</p>
+      </div>
+    </div>
+  </div>
+</section><!-- ====== HARDWARE CARDS ====== -->
+<section class="cards-section" id="cards">
+  <div class="container">
+    <div class="cards-inner">
+      <div class="cards-text reveal">
+        <div class="section-tag">Cold Storage</div>
+        <h2 class="section-title">Get Your Xaman Cards</h2>
+        <p class="section-desc">Experience the ultimate cold wallet with Tangem's NFC hardware, integrated into the Xaman experience. With an embedded chip storing your private key, you maintain full self-custody and control. It's the safest way to manage your crypto on the go.</p>
+        <div class="cards-badges">
+          <div class="cbadge"><span class="ci">📡</span>NFC Enabled</div>
+          <div class="cbadge"><span class="ci">🔒</span>Hardware Encrypted</div>
+          <div class="cbadge"><span class="ci">✓</span>Full Self-Custody</div>
+          <div class="cbadge"><span class="ci">📱</span>Works with Xaman App</div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="https://xaman.app/cards" class="btn-primary" target="_blank">Get Tangem Cards →</a>
+          <a href="#" class="btn-outline">Learn More</a>
+        </div>
+      </div>
+      <div class="cards-visual reveal">
+        <div class="nfc-card nfc1">
+          <div class="card-row-v"><div class="card-logo-txt">Xaman</div><div class="nfc-symbol">📡</div></div>
+          <div class="card-chip-v"></div>
+          <div class="card-row-v"><div class="card-num">•••• •••• •••• 4829</div><div style="font-size:0.7rem;color:rgba(255,255,255,0.4)">XRPL</div></div>
+        </div>
+        <div class="nfc-card nfc2">
+          <div class="card-row-v"><div class="card-logo-txt">Xaman</div><div class="nfc-symbol">📡</div></div>
+          <div class="card-chip-v"></div>
+          <div class="card-row-v"><div class="card-num">•••• •••• •••• 7301</div><div style="font-size:0.7rem;color:rgba(255,255,255,0.4)">XRPL</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== ECOSYSTEM ====== -->
+<section class="ecosystem" id="ecosystem">
+  <div class="eco-orb1"></div>
+  <div class="eco-orb2"></div>
+  <div class="container" style="position:relative;z-index:1">
+    <div class="eco-header reveal">
+      <div class="section-tag center">Ecosystem</div>
+      <h2 class="section-title">Trusted by Hundreds of Products<br>Across the Ecosystem</h2>
+      <p class="section-desc" style="margin:14px auto 0">Xaman is the backbone of the XRPL ecosystem. Hundreds of projects — from DEXs to NFT platforms to DeFi protocols — integrate Xaman for secure wallet connectivity.</p>
+    </div>
+    <div class="eco-grid reveal">
+      <div class="eco-logo"><div class="eco-logo-icon" style="background:rgba(59,130,246,0.12);color:#60a5fa">⊕</div><div class="eco-logo-name">Sologenic</div></div>
+      <div class="eco-logo"><div class="eco-logo-icon" style="background:rgba(20,184,166,0.12);color:#2dd4bf">◈</div><div class="eco-logo-name">XRP Ledger</div></div>
+      <div class="eco-logo"><div class="eco-logo-icon" style="background:rgba(251,191,36,0.12);color:#fbbf24">◉</div><div class="eco-logo-name">GateHub</div></div>
+      <div class="eco-logo"><div class="eco-logo-icon" style="background:rgba(139,92,246,0.12);color:#a78bfa">⬡</div><div class="eco-logo-name">Xahau</div></div>
+      <div class="eco-logo"><div class="eco-logo-icon" style="background:rgba(249,115,22,0.12);color:#fb923c">◆</div><div class="eco-logo-name">XPmarket</div></div>
+      <div class="eco-logo"><div class="eco-logo-icon" style="background:rgba(236,72,153,0.12);color:#f472b6">◇</div><div class="eco-logo-name">OnXRP</div></div>
+      <div class="eco-logo"><div class="eco-logo-icon" style="background:rgba(59,130,246,0.12);color:#60a5fa">⬢</div><div class="eco-logo-name">XRPL DEX</div></div>
+      <div class="eco-logo"><div class="eco-logo-icon" style="background:rgba(20,184,166,0.12);color:#2dd4bf">⬟</div><div class="eco-logo-name">Flare</div></div><div class="eco-logo"><div class="eco-logo-icon" style="background:rgba(251,191,36,0.12);color:#fbbf24">◎</div><div class="eco-logo-name">XLS-20 NFTs</div></div>
+      <div class="eco-logo"><div class="eco-logo-icon" style="background:rgba(139,92,246,0.12);color:#a78bfa">⬣</div><div class="eco-logo-name">XRPL Labs</div></div>
+      <div class="eco-logo"><div class="eco-logo-icon" style="background:rgba(249,115,22,0.12);color:#fb923c">◐</div><div class="eco-logo-name">Bithomp</div></div>
+      <div class="eco-logo"><div class="eco-logo-icon" style="background:rgba(59,130,246,0.12);color:#60a5fa">◑</div><div class="eco-logo-name">Evernode</div></div>
+    </div>
+    <div class="audit-card reveal" style="background:var(--card);border:1px solid rgba(59,130,246,0.2);border-radius:var(--r2);padding:36px 40px;display:flex;align-items:center;gap:28px;flex-wrap:wrap;max-width:720px;margin:0 auto">
+      <div style="width:72px;height:72px;border-radius:20px;background:linear-gradient(135deg,rgba(59,130,246,0.15),rgba(20,184,166,0.1));border:1px solid rgba(59,130,246,0.2);display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0">🛡️</div>
+      <div style="flex:1">
+        <h4 style="font-size:1.1rem;font-weight:700;margin-bottom:6px">Rigorously Audited</h4>
+        <p style="font-size:0.875rem;color:var(--text2);line-height:1.65">Independently audited. Zero compromises. Our security-first approach has kept users safe for years, without a single breach. Audited by Cossack Labs.</p>
+        <a href="https://www.cossacklabs.com/case-studies/xumm-xrp-wallet-security/" target="_blank" style="color:var(--accent2);font-size:0.8rem;margin-top:8px;display:inline-block;border-bottom:1px solid rgba(96,165,250,0.3);padding-bottom:1px">View Audit Report →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== DEVELOPERS ====== -->
+<section class="dev-section" id="developers">
+  <div class="container">
+    <div class="dev-header reveal">
+      <div class="section-tag center">The Backbone of XRPL</div>
+      <h2 class="section-title">For over five years, we've set the standard.<br>Zero breaches. Unstoppable infrastructure.</h2>
+      <p class="section-desc">We're more than a wallet — our libraries and infrastructure power the entire XRPL ecosystem.</p>
+    </div>
+    <div class="dev-cols">
+      <div class="dev-col reveal">
+        <div class="dev-col-tag">For Developers</div>
+        <h3>🛠️ Build on Xaman</h3>
+        <p>We provide the tools, you build the future. Focus on innovation — we'll handle the security and user experience.</p>
+        <ul class="dev-list">
+          <li>The XRPL ecosystem is only as strong as what developers build — and we're here to support that growth.</li>
+          <li>Our libraries connect developers with users, driving a thriving ecosystem.</li>
+          <li>We provide the tools; developers create the magic.</li>
+          <li>Xaman is the go-to platform, essential for XRPL innovation and growth.</li>
+        </ul>
+        <div class="dev-btns">
+          <a href="https://docs.xaman.dev/" class="btn-primary" target="_blank">Documentation →</a>
+          <a href="https://apps.xaman.dev/" class="btn-outline" target="_blank">Developer Console</a>
+        </div>
+      </div>
+      <div class="dev-col reveal">
+        <div class="dev-col-tag">For Users</div>
+        <h3>👥 XRPL Users</h3>
+        <p>Connecting you to the full power of the XRP Ledger — seamlessly and securely.</p>
+        <ul class="dev-list">
+          <li>Xaman is where users engage with the entire XRPL ecosystem.</li>
+          <li>Sign in to nearly every project on the XRPL with a simple QR scan.</li>
+          <li>Passcode or biometric access keeps you in full control at all times.</li>
+          <li>The trusted standard relied upon by millions of users and thousands of developers.</li>
+        </ul>
+        <div class="dev-btns">
+          <a href="#download" class="btn-primary">Protect Your Assets →</a>
+          <a href="#features" class="btn-outline">Learn More</a>
+        </div>
+      </div><div class="dev-col reveal">
+        <div class="dev-col-tag">Effortless Integration</div>
+        <h3>🔗 Connect Everywhere</h3>
+        <p>Sign in to any XRPL website with Xaman on your phone or desktop — secure and seamless.</p>
+        <ul class="dev-list">
+          <li>Sign in to any XRPL website with Xaman on your phone or desktop.</li>
+          <li>Secure wallet integration for trusted access across the ecosystem.</li>
+          <li>Connect seamlessly to every corner of the XRPL ecosystem.</li>
+          <li>Approve transactions directly in the app — safe and simple.</li>
+        </ul>
+        <div class="dev-btns">
+          <a href="#download" class="btn-primary">Get Started →</a>
+          <a href="https://docs.xaman.dev/" class="btn-outline" target="_blank">SDK Docs</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== INTEGRATION FLOW ====== -->
+<section class="integration" id="integration">
+  <div class="container">
+    <div class="int-grid">
+      <div class="reveal">
+        <div class="section-tag">How It Works</div>
+        <h2 class="section-title">Sign In to Any XRPL Project Instantly</h2>
+        <p class="section-desc" style="margin-bottom:32px">Xaman acts as your universal passport to the XRPL ecosystem. No passwords, no seed phrases exposed — just scan, confirm, and you're in.</p>
+        <a href="#download" class="btn-primary">Try It Yourself →</a>
+      </div>
+      <div class="int-visual reveal">
+        <div class="int-step">
+          <div class="int-step-num">01</div>
+          <div class="int-step-text">
+            <h4>Visit an XRPL Project</h4>
+            <p>Navigate to any Xaman-integrated website or dApp</p>
+          </div>
+        </div>
+        <div class="int-step">
+          <div class="int-step-num">02</div>
+          <div class="int-step-text">
+            <h4>Scan the QR Code</h4>
+            <p>Open Xaman on your phone and scan the QR code shown on the site</p>
+          </div>
+          <div class="qr-mockup">
+            ${generateQRCells()}
+          </div>
+        </div>
+        <div class="int-step">
+          <div class="int-step-num">03</div>
+          <div class="int-step-text">
+            <h4>Approve in the App</h4>
+            <p>Review the request details and confirm with biometrics or passcode</p>
+          </div>
+        </div>
+        <div class="int-step">
+          <div class="int-step-num">04</div>
+          <div class="int-step-text">
+            <h4>You're Connected!</h4>
+            <p>Signed in and ready to interact — no data ever leaves your device</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== TESTIMONIALS ====== -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="test-header reveal">
+      <div class="section-tag">Community Love</div>
+      <h2 class="section-title">Unmatched Support, Backed by<br>1,000,000+ Happy Users 🔥</h2>
+      <p class="section-desc">The best support in crypto — just ask our community.</p>
+    </div>
+  </div>
+  <!-- Row 1 - left to right -->
+  <div class="test-ticker-wrap">
+    <div class="test-ticker">
+      ${buildTestimonials([
+        ["Alex","A","I've been using Xaman for years and have never had any issues. It's 100% reliable, fast, and easy to use. If you hold XRP, this is your go-to cold wallet. The customer support is excellent — they respond super fast."],
+        ["Chris","C","I've experienced multiple wallets, from Hashpack to VeChain. I was also an early user of Xaman, back when it was called XUMM. Xaman Wallet is simply the best — Wietse and his team are unmatched."],
+        ["Zifnahb","Z","My number one choice for keeping coins safe. Great built-in DEX, excellent support, and running smoothly for years. Easy onboarding for XRP. Overall, an awesome app."],
+        ["Sukansha","S","The Xaman Wallet keeps getting better with features you actually want and some you never imagined. Simple, convenient, reliable, and intuitive."],["rMkvA","R","Xaman was my training ground for crypto since 2020. It helped me track earnings, understand trustlines, and use xApps. Thank you!"],
+        ["Stone","S","As a developer on XRPL, Xaman is the most efficient way to connect to projects. Their customer service is very professional and always prompt!"],
+      ])}
+      ${buildTestimonials([
+        ["Alex","A","I've been using Xaman for years and have never had any issues. It's 100% reliable, fast, and easy to use. If you hold XRP, this is your go-to cold wallet. The customer support is excellent — they respond super fast."],
+        ["Chris","C","I've experienced multiple wallets, from Hashpack to VeChain. I was also an early user of Xaman, back when it was called XUMM. Xaman Wallet is simply the best — Wietse and his team are unmatched."],
+        ["Zifnahb","Z","My number one choice for keeping coins safe. Great built-in DEX, excellent support, and running smoothly for years. Easy onboarding for XRP. Overall, an awesome app."],
+        ["Sukansha","S","The Xaman Wallet keeps getting better with features you actually want and some you never imagined. Simple, convenient, reliable, and intuitive."],
+        ["rMkvA","R","Xaman was my training ground for crypto since 2020. It helped me track earnings, understand trustlines, and use xApps. Thank you!"],
+        ["Stone","S","As a developer on XRPL, Xaman is the most efficient way to connect to projects. Their customer service is very professional and always prompt!"],
+      ])}
+    </div>
+  </div>
+  <!-- Row 2 - right to left -->
+  <div class="test-ticker-wrap">
+    <div class="test-ticker test-ticker2">
+      ${buildTestimonials([
+        ["Kelly","K","After 5 years in crypto and having NFTs stolen from MetaMask, I'm incredibly grateful I can trust Xaman. You're making the world a better place!"],
+        ["Panos","P","Xaman has been an integral part of the XRPL ecosystem for five years — a one-stop shop for all things XRPL and a powerful platform for developers."],
+        ["Shawn","SH","When I talk about XRPL, I mention Xaman. The in-depth docs and xApp builder make debugging easy, and support tickets are resolved swiftly."],
+        ["Ray","R","Xaman is my favorite self-custody wallet on the XRPL because of its seamless UI/UX and visionary team."],
+        ["Krippenreiter","KR","The OG wallet I use daily. No-nonsense, all features, straight to the point. Xaman is my MasterKey to the DEX and a TrustLine to the future of finance."],
+        ["rNcWa","rN","Their customer support team is helpful, informative, good-humored, and polite. Xaman is a boon to the ecosystem."],
+      ])}
+      ${buildTestimonials([
+        ["Kelly","K","After 5 years in crypto and having NFTs stolen from MetaMask, I'm incredibly grateful I can trust Xaman. You're making the world a better place!"],
+        ["Panos","P","Xaman has been an integral part of the XRPL ecosystem for five years — a one-stop shop for all things XRPL and a powerful platform for developers."],
+        ["Shawn","SH","When I talk about XRPL, I mention Xaman. The in-depth docs and xApp builder make debugging easy, and support tickets are resolved swiftly."],
+        ["Ray","R","Xaman is my favorite self-custody wallet on the XRPL because of its seamless UI/UX and visionary team."],
+        ["Krippenreiter","KR","The OG wallet I use daily. No-nonsense, all features, straight to the point. Xaman is my MasterKey to the DEX and a TrustLine to the future of finance."],
+        ["rNcWa","rN","Their customer support team is helpful, informative, good-humored, and polite. Xaman is a boon to the ecosystem."],
+      ])}</div>
+  </div>
+</section>
+
+<!-- ====== SECURITY ====== -->
+<section class="security-section" id="security">
+  <div class="container">
+    <div class="sec-grid">
+      <div class="reveal">
+        <div class="section-tag">Security First</div>
+        <h2 class="section-title">Self-Custody in Your Pocket</h2>
+        <p class="section-desc" style="margin-bottom:8px">Experience the unmatched security of self-custody, seamlessly integrated into a mobile wallet. With every line of code rigorously audited, Xaman ensures your assets are protected — offering you ultimate peace of mind, anytime, anywhere.</p>
+        <div class="sec-features">
+          <div class="sec-feat">
+            <div class="sec-feat-icon">🔑</div>
+            <div class="sec-feat-text"><h4>Private Key Control</h4><p>Your private keys never leave your device. Full self-custody with no third-party access, ever.</p></div>
+          </div>
+          <div class="sec-feat">
+            <div class="sec-feat-icon">👆</div>
+            <div class="sec-feat-text"><h4>Biometric Authentication</h4><p>Protect access with Face ID or fingerprint. Only you can authorize transactions.</p></div>
+          </div>
+          <div class="sec-feat">
+            <div class="sec-feat-icon">🔍</div>
+            <div class="sec-feat-text"><h4>Audited Codebase</h4><p>Every line of code independently reviewed by Cossack Labs security experts.</p></div>
+          </div>
+          <div class="sec-feat">
+            <div class="sec-feat-icon">📡</div>
+            <div class="sec-feat-text"><h4>Hardware Card Support</h4><p>Pair with Tangem NFC cards for an additional layer of cold storage security.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="sec-visual reveal">
+        <div class="sec-stat-row">
+          <div class="sec-stat"><div class="sec-stat-num">0</div><div class="sec-stat-lbl">Security Breaches</div></div>
+          <div class="sec-stat"><div class="sec-stat-num">5+</div><div class="sec-stat-lbl">Years of Protection</div></div>
+        </div>
+        <div class="sec-stat-row">
+          <div class="sec-stat"><div class="sec-stat-num">1M+</div><div class="sec-stat-lbl">Protected Users</div></div>
+          <div class="sec-stat"><div class="sec-stat-num">100%</div><div class="sec-stat-lbl">Self-Custodial</div></div>
+        </div>
+        <div class="sec-audit-badge">
+          <div class="icon">🛡️</div>
+          <div>
+            <h4>Cossack Labs Audit</h4>
+            <p>Full security audit completed. Zero critical vulnerabilities found.</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+          <a href="#download" class="btn-primary">Download Xaman →</a>
+          <a href="https://www.cossacklabs.com/case-studies/xumm-xrp-wallet-security/" class="btn-outline" target="_blank">View Audit</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== XAMAN PRO ====== -->
+<section class="pro-section" id="pro">
+  <div class="pro-bg"></div>
+  <div class="container">
+    <div class="pro-inner">
+      <div class="reveal">
+        <div class="pro-badge">⭐ Xaman Pro</div>
+        <h2 class="section-title">The Core Powering the XRPL Ecosystem</h2>
+        <p class="section-desc" style="margin-bottom:4px">Developers build on us. Users trust us. For over five years, Xaman has been the backbone of XRPL — delivering unmatched stability and uncompromising security, without a single breach.</p>
+        <div class="pro-features">
+          <div class="pro-feat">Push notifications for account activity</div>
+          <div class="pro-feat">Pro-exclusive xApps and integrations</div>
+          <div class="pro-feat">Advanced account management tools</div>
+          <div class="pro-feat">Priority customer support</div>
+          <div class="pro-feat">Early access to new features</div>
+          <div class="pro-feat">Support continued XRPL development</div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap"><a href="https://xrpl-labs.com/pro/" class="btn-primary" target="_blank">Get Xaman PRO →</a>
+          <a href="#ecosystem" class="btn-outline">Learn More</a>
+        </div>
+      </div>
+      <div class="pro-visual reveal">
+        <div class="pro-crown">👑<!-- ====== BLOG ====== -->
+<section class="blog-section" id="blog">
+  <div class="container">
+    <div class="blog-header">
+      <div class="reveal">
+        <div class="section-tag">Latest Updates</div>
+        <h2 class="section-title">From the Xaman Blog</h2>
+      </div>
+      <a href="https://xaman.app/blog" class="btn-ghost reveal" target="_blank">Read all posts →</a>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card reveal">
+        <div class="blog-thumb" style="--c1:#0a1f44;--c2:#0d2d5e">🔗</div>
+        <div class="blog-body">
+          <div class="blog-tag">Blog</div>
+          <h3>A First for the XRP Ledger: Self-Custodial Yield Through Flare Smart Accounts</h3>
+          <p>Xaman users can now access one-click DeFi vault strategies on the XRP Ledger through a new xApp: Flare XRPFi Yield, powered by Flare Smart Accounts & FAssets. This brings curated vault access directly into Xaman.</p>
+          <div class="blog-meta">February 26, 2026</div>
+        </div>
+      </div>
+      <div class="blog-card reveal">
+        <div class="blog-thumb" style="--c1:#1a0a2e;--c2:#2d0f4e">⭐</div>
+        <div class="blog-body">
+          <div class="blog-tag">Blog</div>
+          <h3>Sunsetting Xaman Pro</h3>
+          <p>When we introduced Xaman Pro, it gave our most engaged users a way to support development while unlocking extra perks. It helped fund the work that often isn't visible from the outside: security hardening, infrastructure, and tooling.</p>
+          <div class="blog-meta">January 30, 2026</div>
+        </div>
+      </div>
+      <div class="blog-card reveal">
+        <div class="blog-thumb" style="--c1:#0a2a1a;--c2:#0d3d28">🚀</div>
+        <div class="blog-body">
+          <div class="blog-tag">Blog</div>
+          <h3>Xaman 5.0.0 Brings Virtual Assets And True Offline Resilience</h3>
+          <p>Xaman 5.0.0 is a resilience-focused release built on two things: giving you a clearer overview of what you own, and keeping the wallet operational even when primary infrastructure is unavailable.</p>
+          <div class="blog-meta">January 20, 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FAQ ====== -->
+<section class="faq-section" id="faq">
+  <div class="container">
+    <div class="faq-header reveal">
+      <div class="section-tag center">FAQ</div>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-item open reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">What does self-custody mean?<span class="faq-icon">▾</span></button>
+        <div class="faq-a">Self-custody means you have full control over your assets. With Xaman, you hold your own private keys, ensuring your funds are always under your control — free from any third-party involvement. No exchange, no company, no one else can access or freeze your funds.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">How do I connect Xaman to other XRPL projects?<span class="faq-icon">▾</span></button>
+        <div class="faq-a">You can easily sign in to XRPL projects using Xaman. Just scan the QR code shown on the project's website using your Xaman app, review the sign-in request, and confirm with your passcode or biometrics. It's that simple — no passwords or seed phrases needed.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">How secure is Xaman?<span class="faq-icon">▾</span></button>
+        <div class="faq-a">Xaman prioritizes your security at every level. With advanced on-device encryption, passcode protection, biometric authentication, and a fully audited codebase (reviewed by Cossack Labs), Xaman is built with security at its core. We have maintained a zero-breach record for over five years of operation.</div>
+      </div>
+      <div class="faq-item reveal"><button class="faq-q" onclick="toggleFaq(this)">How is Xaman different from other crypto wallets?<span class="faq-icon">▾</span></button>
+        <div class="faq-a">Xaman is designed specifically for the XRP Ledger and the Xahau Network, providing deep self-custody integration, seamless connection to XRPL projects via QR signing, and unique features like xApps (mini-apps built directly into the wallet). No other wallet offers this level of XRPL-native functionality.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">Where are my funds stored?<span class="faq-icon">▾</span></button>
+        <div class="faq-a">Your funds are stored on the XRP Ledger — a decentralized blockchain. Xaman stores your private keys encrypted on your device only. The Xaman app connects to the ledger to show your balance and broadcast transactions, but never has custody of your funds.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">Does Xaman support Bitcoin and other cryptocurrencies?<span class="faq-icon">▾</span></button>
+        <div class="faq-a">No, Xaman exclusively supports all tokens issued on the XRP Ledger and the Xahau Network. This focus allows Xaman to provide a deeply specialized, secure, and feature-rich experience tailored specifically for the XRPL ecosystem.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">What are xApps?<span class="faq-icon">▾</span></button>
+        <div class="faq-a">xApps are mini-applications built directly into the Xaman wallet. They allow third-party developers to create secure XRPL-powered tools — like DEXs, NFT marketplaces, DeFi protocols, and more — that run inside Xaman, leveraging its secure signing infrastructure without ever exposing your private keys.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SUPPORT CTA ====== -->
+<section class="support-cta">
+  <div class="container" style="position:relative;z-index:1">
+    <h2>Unmatched Support,<br>Backed by the Community</h2>
+    <p>The best support in crypto — just ask our community. 1,000,000+ satisfied users can't be wrong: we deliver kick-ass support, every time.</p>
+    <a href="https://xaman.app/contact" class="btn-primary" target="_blank">Contact Us →</a>
+  </div>
+</section>
+
+<!-- ====== BOTTOM CTA ====== -->
+<section class="bottom-cta" id="download">
+  <div class="bottom-cta-bg"></div>
+  <div class="container">
+    <h2>Self-Custody in Your Pocket</h2>
+    <p>Experience the unmatched security of self-custody, seamlessly integrated into a mobile wallet. With every line of code rigorously audited, Xaman ensures your assets are protected.</p>
+    <div class="store-btns" style="justify-content:center;position:relative;z-index:1">
+      <a href="https://play.google.com/store/apps/details?id=com.xrpllabs.xumm" class="store-btn" target="_blank">
+        <span class="store-btn-icon">🤖</span>
+        <span class="store-btn-text"><small>Get it on</small><strong>Google Play</strong></span>
+      </a>
+      <a href="https://apps.apple.com/us/app/xaman-wallet-formerly-xumm/id1492302343" class="store-btn" target="_blank">
+        <span class="store-btn-icon">🍎</span>
+        <span class="store-btn-text"><small>Download on the</small><strong>App Store</strong></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">Xaman</a>
+        <p class="footer-brand-desc">The best self-custody wallet for unmatched security on the XRP Ledger &amp; Xahau. A self-custody wallet with superpowers.</p>
+        <div class="footer-newsletter">
+          <input type="email" placeholder="Your email address">
+          <button>Subscribe</button>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="https://xaman.app">Home</a></li><li><a href="https://xaman.app/security">Security</a></li>
+          <li><a href="https://xaman.app/developers">Developers</a></li>
+          <li><a href="https://xaman.app/cards">Cards</a></li>
+          <li><a href="https://xaman.app/pro">Pro</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Info</h5>
+        <ul>
+          <li><a href="https://xaman.app/blog">Blog</a></li>
+          <li><a href="https://help.xaman.app/app">FAQ & Support</a></li>
+          <li><a href="https://xaman.app/ecosystem">Ecosystem</a></li>
+          <li><a href="https://xaman.app/download">Download</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Help</h5>
+        <ul>
+          <li><a href="#">Privacy Statement</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="https://github.com/XRPL-Labs/Xaman-Issue-Tracker/blob/master/RESPONSIBLE-DISCLOSURE.md">Responsible Disclosure</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="#">Support</a></li>
+          <li><a href="https://x.com/xrpllabs">XRPL Labs</a></li>
+          <li><a href="https://x.com/XamanWallet">Xaman Wallet</a></li>
+          <li><a href="https://xaman.app/contact">Contact Us</a></li>
+        </ul>
+        <h5 style="margin-top:24px">Media Kit</h5>
+        <ul>
+          <li><a href="#">Logos and Icons</a></li>
+          <li><a href="#">Product Visuals</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© Xaman 2025 · XRPL Labs</p>
+      <div class="footer-legal">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Disclosure</a>
+      </div>
+      <div class="footer-socials">
+        <a href="https://x.com/xamanwallet" class="fsoc" target="_blank" title="X / Twitter">𝕏</a>
+        <a href="https://www.youtube.com/@XamanApp" class="fsoc" target="_blank" title="YouTube">▶</a>
+        <a href="https://www.linkedin.com/company/13043030/" class="fsoc" target="_blank" title="LinkedIn">in</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ─── FAQ ───
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ─── SCROLL REVEAL ───
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = (i % 4) * 0.07 + 's';
+  observer.observe(el);
+});
+
+// ─── MOBILE MENU ───
+function toggleMenu() {
+  // Simple toggle for nav-center on mobile
+  const center = document.querySelector('.nav-center');
+  if (center) {
+    const isVisible = center.style.display === 'flex';
+    center.style.display = isVisible ? 'none' : 'flex';
+    center.style.flexDirection = 'column';
+    center.style.position = 'fixed';
+    center.style.top = '68px';
+    center.style.left = '0';
+    center.style.right = '0';
+    center.style.background = 'rgba(5,8,16,0.97)';
+    center.style.padding = '20px 5%';
+    center.style.borderBottom = '1px solid rgba(255,255,255,0.07)';
+    center.style.backdropFilter = 'blur(20px)';
+    center.style.zIndex = '199';
+  }
+}
+
+// ─── NAV SCROLL ───
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 50) {
+    nav.style.background = 'rgba(5,8,16,0.95)';
+  } else {
+    nav.style.background = 'rgba(5,8,16,0.75)';
+  }
+});
+
+// ─── NEWSLETTER ───
+document.querySelector('.footer-newsletter button').addEventListener('click', function() {
+  const input = this.previousElementSibling;
+  if (input.value && input.value.includes('@')) {
+    this.textContent = '✓ Done!';
+    this.style.background = 'linear-gradient(135deg,#14b8a6,#059669)';
+    input.value = '';setTimeout(() => { this.textContent = 'Subscribe'; this.style.background = ''; }, 3000);
+  } else {
+    input.style.borderColor = 'rgba(239,68,68,0.5)';
+    setTimeout(() => { input.style.borderColor = ''; }, 1500);
+  }
+});
+</script>
+
+</body>
+</html>
